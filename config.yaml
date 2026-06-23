@@ -1,0 +1,31 @@
+# Jenkins Pipeline Validator — Configuration
+# -------------------------------------------------
+# Leave watched_jobs empty [] to scan ALL jobs on the Jenkins instance
+
+jenkins:
+  url: "http://your-jenkins-host:8080"
+  user: "your-jenkins-username"
+  api_token: "your-api-token"       # Jenkins → User → Configure → API Token
+  timeout_seconds: 15
+
+# Jobs to monitor (leave empty to scan all jobs)
+watched_jobs:
+  - payment-service-pipeline
+  - auth-service-pipeline
+  - notification-service-pipeline
+  - eks-deployment-pipeline
+
+thresholds:
+  max_duration_minutes: 30          # Flag builds longer than this
+  max_consecutive_failures: 3       # Flag jobs with N+ consecutive failures
+  stuck_build_minutes: 60           # Flag in-progress builds running longer than this
+
+slack:
+  webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+
+email:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 465
+  sender: "devops@yourdomain.com"
+  password: "your_app_password"     # Use a Gmail App Password, not your account password
+  recipient: "team@yourdomain.com"
